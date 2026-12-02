@@ -37,6 +37,36 @@ Observações:
 
 - Para desenvolvimento/integração de teste, o header `X-User-Role: Admin` é aceito pela policy `RequireAdmin`.
 
+## Como rodar com Docker
+
+Na raiz deste projeto, crie o arquivo de ambiente a partir do exemplo:
+
+```bash
+cp .env.example .env
+```
+
+Edite `.env` e substitua os valores de exemplo por valores seguros, mantendo a mesma senha em `ROTINAXP_DB_PASSWORD` e `POSTGRES_PASSWORD`. Em seguida, construa e inicie os serviços:
+
+```bash
+docker compose up -d --build
+```
+
+Para verificar se a API está saudável:
+
+```bash
+curl http://localhost:5252/health
+```
+
+Você também pode abrir `http://localhost:5252/swagger` para consultar a documentação Swagger, quando disponível no ambiente configurado.
+
+Para acompanhar os containers e encerrar o ambiente:
+
+```bash
+docker compose ps
+docker compose logs -f api
+docker compose down
+```
+
 ---
 
 Consulte `API.DOCUMENTATION.md` para detalhes de arquitetura, implementação e ideias futuras.

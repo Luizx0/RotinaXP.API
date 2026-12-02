@@ -50,3 +50,6 @@ ISSUE_IBGE_ADMIN.md
 FRONTEND_ADMIN_IBGE.md
 QUICKSTART.md
 BACKEND_APRESENTACAO.md
+
+# Local environment variables
+.env
